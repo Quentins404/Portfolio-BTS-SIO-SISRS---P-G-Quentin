@@ -6,7 +6,28 @@
   <meta name="description" content="Portfolio BTS SIO SISR de Quentin Pommet-Gravier : compétences, alternance Heliaq et dossier de documentation.">
   <meta name="theme-color" content="#08100e">
   <title>quentin@portfolio:~$</title>
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Quentin Pommet-Gravier · Portfolio BTS SIO SISR">
+  <meta property="og:description" content="Portfolio BTS SIO SISR de Quentin Pommet-Gravier : compétences, alternance Heliaq et dossier de documentation.">
+  <meta property="og:url" content="https://quentins404.github.io/Portfolio-BTS-SIO-SISRS---P-G-Quentin/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Quentin Pommet-Gravier · Portfolio BTS SIO SISR">
+  <meta name="twitter:description" content="Portfolio BTS SIO SISR de Quentin Pommet-Gravier : compétences, alternance Heliaq et dossier de documentation.">
   <link rel="icon" type="image/x-icon" href="./pf_favicon.ico">
+  <script>
+    // Applique le thème avant le premier rendu pour éviter un flash de la mauvaise couleur.
+    // Priorité : choix enregistré > préférence système > sombre par défaut.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('portfolio-theme'); } catch (e) { /* stockage indisponible */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
@@ -18,14 +39,19 @@
         <span class="prompt-dot"></span>
         quentin@portfolio<span class="prompt-path">:~$</span>
       </a>
-      <nav class="terminal-nav" aria-label="Navigation principale">
+      <!-- Bouton du menu mobile : visible uniquement sous 600px -->
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu de navigation">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+      <nav class="terminal-nav" id="primary-nav" aria-label="Navigation principale">
         <a href="#profil">Profil</a>
         <a href="#competences">Compétences</a>
         <a href="#heliaq">Heliaq</a>
+        <a href="#parcours">Parcours</a>
         <a href="#projets">Projets</a>
         <a href="#documentation">Documentation</a>
       </nav>
-      <button class="theme-toggle" data-tog aria-label="Changer de thème">Light</button>
+      <button class="theme-toggle" type="button" data-tog aria-label="Thème sombre" aria-pressed="true" title="Passer au thème clair">Light</button>
     </div>
   </header>
 
@@ -57,7 +83,7 @@
           <div class="command-links" aria-label="Accès rapides">
             <a class="command-link primary" href="#heliaq">[ Mon alternance ]</a>
             <a class="command-link" href="#projets">[ Mes projets ]</a>
-            <a class="command-link" href="#documentation">[ Mes documentation ]</a>
+            <a class="command-link" href="#documentation">[ Mes documentations ]</a>
             <a class="command-link" href="mailto:qpommetgravier@gmail.com">[ Me contacter ]</a>
           </div>
         </div>
@@ -93,7 +119,7 @@
           <pre><code>{
   <span class="key">"name"</span>: <span class="string">"Quentin"</span>,
   <span class="key">"focus"</span>: [<span class="string">"systems"</span>, <span class="string">"networks"</span>],
-  <span class="key">"contact"</span>: [<span class="string">"qpommetgravier@campus-cci84.fr"</span>, <span class="string">"+330767768978"</span>],
+  <span class="key">"contact"</span>: <span class="string">"qpommetgravier@gmail.com"</span>,
   <span class="key">"mindset"</span>: <span class="string">"learn, document, improve"</span>,
   <span class="key">"status"</span>: <span class="bool">true</span>
 }</code></pre>
@@ -305,17 +331,69 @@
     (() => {
       const root = document.documentElement;
       const themeButton = document.querySelector('[data-tog]');
-      let dark = true;
+      const THEME_KEY = 'portfolio-theme';
+      // Le thème initial a déjà été posé par le script inline du <head>.
+      let dark = root.dataset.theme !== 'light';
 
       const paintTheme = () => {
         root.dataset.theme = dark ? 'dark' : 'light';
+        if (!themeButton) return;
+        // Le libellé indique le thème cible ; aria-pressed indique si le thème sombre est actif.
         themeButton.textContent = dark ? 'Light' : 'Dark';
+        themeButton.setAttribute('aria-pressed', String(dark));
+        themeButton.title = dark ? 'Passer au thème clair' : 'Passer au thème sombre';
       };
 
       paintTheme();
       themeButton?.addEventListener('click', () => {
         dark = !dark;
         paintTheme();
+        try {
+          localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+        } catch {
+          // Stockage indisponible (navigation privée, etc.) : le thème reste valable pour la session.
+        }
+      });
+
+      // Menu de navigation mobile
+      const navToggle = document.querySelector('[data-nav-toggle]');
+      const nav = document.getElementById('primary-nav');
+
+      const setNavOpen = (open, { focusToggle = false } = {}) => {
+        if (!navToggle || !nav) return;
+        nav.classList.toggle('is-open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        navToggle.setAttribute('aria-label', open ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation');
+        if (focusToggle) navToggle.focus();
+      };
+
+      navToggle?.addEventListener('click', () => {
+        setNavOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      // Fermeture au clic sur un lien
+      nav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setNavOpen(false));
+      });
+
+      // Fermeture à la touche Échap (le focus revient sur le bouton)
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && nav?.classList.contains('is-open')) {
+          setNavOpen(false, { focusToggle: true });
+        }
+      });
+
+      // Fermeture au clic en dehors du menu
+      document.addEventListener('click', (event) => {
+        if (!nav?.classList.contains('is-open')) return;
+        if (nav.contains(event.target) || navToggle?.contains(event.target)) return;
+        setNavOpen(false);
+      });
+
+      // Réinitialise l'état si l'on repasse au-dessus de 600px
+      const mobileQuery = window.matchMedia('(max-width: 600px)');
+      mobileQuery.addEventListener?.('change', (event) => {
+        if (!event.matches) setNavOpen(false);
       });
 
       const missionCopy = {
@@ -354,25 +432,50 @@
         if (status) status.textContent = fallbackText;
       };
 
-      import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs').then(async ({ getDocument, GlobalWorkerOptions }) => {
-        GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+      // PDF.js n'est chargé qu'une seule fois, au premier aperçu demandé.
+      let pdfjsPromise = null;
+      const loadPdfjs = () => {
+        pdfjsPromise ??= import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs').then((pdfjs) => {
+          pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+          return pdfjs;
+        });
+        return pdfjsPromise;
+      };
 
-        await Promise.all([...previewCards].map(async (card) => {
-          const canvas = card.querySelector('canvas');
-          try {
-            const pdf = await getDocument(card.dataset.previewFile).promise;
-            const page = await pdf.getPage(1);
-            const viewport = page.getViewport({ scale: 1.35 });
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-            card.querySelector('.pdf-preview').classList.add('is-ready');
-            card.querySelector('[data-preview-status]').remove();
-          } catch {
-            showFallback(card);
-          }
-        }));
-      }).catch(() => previewCards.forEach(showFallback));
+      const renderPreview = async (card) => {
+        const canvas = card.querySelector('canvas');
+        try {
+          if (!canvas) throw new Error('Canvas manquant');
+          const { getDocument } = await loadPdfjs();
+          const pdf = await getDocument(card.dataset.previewFile).promise;
+          const page = await pdf.getPage(1);
+          const viewport = page.getViewport({ scale: 1.35 });
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+          card.querySelector('.pdf-preview')?.classList.add('is-ready');
+          card.querySelector('[data-preview-status]')?.remove();
+          // Le rendu est dans le canvas : on libère le document et son worker.
+          pdf.destroy();
+        } catch {
+          showFallback(card);
+        }
+      };
+
+      // Rendu à la demande : uniquement quand la carte approche du viewport.
+      if ('IntersectionObserver' in window) {
+        const previewObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            renderPreview(entry.target);
+          });
+        }, { rootMargin: '200px' });
+        previewCards.forEach((card) => previewObserver.observe(card));
+      } else {
+        // Navigateur ancien : comportement d'origine (rendu immédiat).
+        previewCards.forEach(renderPreview);
+      }
     })();
   </script>
 </body>
