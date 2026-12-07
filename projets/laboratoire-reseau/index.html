@@ -10,6 +10,17 @@ project_directory: projets/laboratoire-reseau/
   <meta name="theme-color" content="#08100e">
   <meta name="description" content="Fichiers du projet Laboratoire réseau de Quentin Pommet-Gravier.">
   <title>Laboratoire réseau | Projets</title>
+  <script>
+    // Reprend le thème choisi sur la page principale (même clé localStorage).
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('portfolio-theme'); } catch (e) { /* stockage indisponible */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="stylesheet" href="../../css/style.css">
   <style>
     .project-browser { width: min(900px, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 7rem; }

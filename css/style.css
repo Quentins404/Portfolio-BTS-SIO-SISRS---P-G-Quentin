@@ -57,6 +57,7 @@ body::before {
   opacity: .35;
   background-image: linear-gradient(rgba(141, 229, 170, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(141, 229, 170, .035) 1px, transparent 1px);
   background-size: 36px 36px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 80%);
   mask-image: linear-gradient(to bottom, #000, transparent 80%);
 }
 
@@ -95,6 +96,24 @@ p { max-width: 68ch; }
 .text-link:hover { color: var(--green); }
 .theme-toggle { padding: .35rem .7rem; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: .72rem; cursor: pointer; }
 .theme-toggle:hover { border-color: var(--green); color: var(--green); }
+
+/* Bouton du menu mobile (masqué au-dessus de 600px) */
+.nav-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: auto; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; }
+.nav-toggle:hover,
+.nav-toggle[aria-expanded='true'] { border-color: var(--green); color: var(--green); }
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after { display: block; width: 16px; height: 2px; background: currentColor; }
+.nav-toggle-bars { position: relative; }
+.nav-toggle-bars::before,
+.nav-toggle-bars::after { content: ''; position: absolute; left: 0; }
+.nav-toggle-bars::before { top: -5px; }
+.nav-toggle-bars::after { top: 5px; }
+
+/* Focus clavier visible, cohérent avec le thème */
+.theme-toggle:focus-visible,
+.nav-toggle:focus-visible,
+.terminal-nav a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
 .terminal-hero { width: min(var(--max), calc(100% - 3rem)); margin: auto; padding: clamp(5rem, 12vw, 9rem) 0 5rem; }
 .terminal-window { border: 1px solid var(--line); background: var(--surface); box-shadow: 0 24px 80px rgba(0, 0, 0, .24); }
@@ -233,7 +252,12 @@ footer { border-top: 1px solid var(--line); }
   .tinted { width: 100%; padding-right: 1rem; padding-left: 1rem; }
   .topbar-inner { min-height: 60px; }
   .prompt-brand { font-size: .75rem; }
-  .terminal-nav { display: none; }
+  /* Menu déroulant mobile : fermé par défaut, ouvert via le bouton */
+  .nav-toggle { display: inline-flex; }
+  .terminal-nav { display: none; position: absolute; top: 100%; right: 0; left: 0; flex-direction: column; gap: 0; border-bottom: 1px solid var(--line); background: var(--surface); font-size: .85rem; }
+  .terminal-nav.is-open { display: flex; }
+  .terminal-nav a { display: flex; align-items: center; min-height: 44px; padding: 0 1rem; border-top: 1px solid var(--line); }
+  .terminal-nav a:focus-visible { outline-offset: -2px; }
   .terminal-body { padding: 1.25rem; }
   .terminal-body h1 { font-size: clamp(2.3rem, 12vw, 4rem); }
   .hero-meta { display: grid; gap: .4rem; }
@@ -247,4 +271,13 @@ footer { border-top: 1px solid var(--line); }
   .footer-inner { display: grid; gap: .2rem; padding: 1.3rem 0; }
   .document-info,
   .document-note { padding: 1.3rem; }
+}
+
+/* Préférence utilisateur : réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cursor { animation: none; }
+  *,
+  *::before,
+  *::after { transition: none !important; }
 }
