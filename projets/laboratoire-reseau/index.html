@@ -8,7 +8,7 @@ project_directory: projets/laboratoire-reseau/
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08100e">
-  <meta name="description" content="Fichiers du projet Laboratoire réseau de Quentin Pommet-Gravier.">
+  <meta name="description" content="Laboratoire réseau de Quentin Pommet-Gravier : installation de Proxmox VE et passerelle IPFire remplacée par Windows Server 2022, en deux articles illustrés.">
   <title>Laboratoire réseau | Projets</title>
   <script>
     // Reprend le thème choisi sur la page principale (même clé localStorage).
@@ -32,11 +32,28 @@ project_directory: projets/laboratoire-reseau/
     <a class="project-back" href="../../index.html#projets">← Retour aux projets</a>
     <p class="eyebrow curseur">/home/quentin/projets/laboratoire-reseau</p>
     <h1 data-decode>Laboratoire réseau</h1>
-    <p class="project-intro">Fichiers et sous-dossiers déposés dans ce répertoire.</p>
-    <a class="project-article-link" href="./montage-proxmox-serveur.html"><span>Installer Proxmox VE sur un serveur — article</span><span aria-hidden="true">↗</span></a>
-    <a class="project-article-link" href="./remplacer-ipfire-par-windows-server.html"><span>Remplacer IPFire par Windows Server 2022 — article</span><span aria-hidden="true">↗</span></a>
+    <p class="project-intro">Deux montages documentés pas à pas, captures à l'appui : mettre en service un hyperviseur, puis confier à Windows Server le travail d'une passerelle.</p>
+    <article class="labo-carte project-article-link">
+      <div class="labo-carte-image"><img src="images/proxmox/pve-select-target-disk.png" alt="Installateur de Proxmox VE, choix des disques" width="1044" height="788" decoding="async"></div>
+      <div class="labo-carte-texte">
+        <p class="labo-carte-meta">Proxmox VE · serveur nu</p>
+        <h2>Installer Proxmox VE sur un serveur</h2>
+        <p>Du support d'installation à la première connexion web, la mise en service d'un hyperviseur.</p>
+        <a href="./montage-proxmox-serveur.html" aria-label="Lire l'article : Installer Proxmox VE sur un serveur">Lire l'article <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="labo-carte project-article-link">
+      <div class="labo-carte-image"><img src="images/ipfire-interface.png" alt="Page principale d'IPFire, réseaux et état des liaisons" width="1400" height="1472" decoding="async"></div>
+      <div class="labo-carte-texte">
+        <p class="labo-carte-meta">Windows Server 2022 · AD DS, DNS, DHCP, RRAS</p>
+        <h2>Remplacer IPFire par Windows Server 2022</h2>
+        <p>Annuaire, adressage, routage NAT et filtrage réunis sur un seul serveur Windows.</p>
+        <a href="./remplacer-ipfire-par-windows-server.html" aria-label="Lire l'article : Remplacer IPFire par Windows Server 2022">Lire l'article <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
     <!-- {% assign project_files = site.static_files | where_exp: "file", "file.path contains page.project_directory" | where_exp: "file", "file.name != 'index.html'" | sort: "path" %} -->
-    <div class="files-toolbar"><span>CONTENU DU PROJET</span><span data-file-count>{{ project_files.size }} fichier(s)</span></div>
+    <details class="labo-fichiers">
+    <summary class="files-toolbar"><span>Fichiers du projet</span><span data-file-count>{{ project_files.size }} fichier(s)</span></summary>
     <ul class="project-files" data-project-files aria-live="polite">
       <!-- {% for file in project_files %} -->
       <li class="project-file"><a href="{{ file.path | relative_url }}"><span class="project-file-name">{{ file.path | remove_first: page.project_directory }}</span><span class="project-file-meta">{{ file.extname | remove_first: '.' | upcase }} <span aria-hidden="true">↗</span></span></a></li>
@@ -45,6 +62,7 @@ project_directory: projets/laboratoire-reseau/
       <li class="files-state">Aucun fichier à afficher pour le moment.</li>
       <!-- {% endif %} -->
     </ul>
+    </details>
   </main>
   <script type="module">
     const filesList = document.querySelector('[data-project-files]');

@@ -31,42 +31,63 @@
     <p class="labo-lead">Mise en service d'un hyperviseur de type 1 sur un serveur physique : préparation du support d'installation, paramétrage de l'assistant, première connexion à l'interface web et réglages indispensables avant de créer la moindre machine virtuelle.</p>
     <p class="labo-meta">Laboratoire réseau · Proxmox VE · installation sur serveur nu</p>
 
+    <div class="labo-ouverture"><img src="images/proxmox/pve-select-target-disk.png" alt="Installateur de Proxmox VE : choix du système de fichiers et des disques" width="1044" height="788"></div>
+
+    <nav class="labo-sommaire" aria-labelledby="titre-sommaire">
+      <p id="titre-sommaire">Sommaire</p>
+      <ol>
+        <li><a href="#pourquoi-virtualiser-un-serveur">Pourquoi virtualiser un serveur</a></li>
+        <li><a href="#preparer-le-support-d-installation">Préparer le support d'installation</a></li>
+        <li><a href="#demarrer-sur-l-installateur">Démarrer sur l'installateur</a></li>
+        <li><a href="#les-etapes-de-l-installateur">Les étapes de l'installateur</a></li>
+        <li><a href="#premiere-connexion-a-l-interface-web">Première connexion à l'interface web</a></li>
+        <li><a href="#les-premiers-reglages-utiles">Les premiers réglages utiles</a></li>
+        <li><a href="#ce-que-le-laboratoire-m-a-apporte">Ce que le laboratoire m'a apporté</a></li>
+      </ol>
+    </nav>
+
     <article>
-      <h2>Pourquoi virtualiser un serveur</h2>
+      <h2 id="pourquoi-virtualiser-un-serveur">Pourquoi virtualiser un serveur</h2>
       <p>La virtualisation consiste à exécuter plusieurs systèmes d'exploitation invités, nommés machines virtuelles, sur une même machine physique appelée hôte. Cette architecture repose sur un hyperviseur de type 1, ici Proxmox VE, qui s'installe directement sur le matériel nu et gère l'allocation des ressources processeur, mémoire, stockage et réseau.</p>
       <p>L'utilisation d'un hyperviseur offre l'isolation des services : chaque application critique dispose de son propre système d'exploitation, ce qui limite l'impact d'une panne ou d'une compromission de sécurité. La mutualisation des ressources matérielles permet d'optimiser l'utilisation du serveur physique, réduisant ainsi les coûts énergétiques et matériels. Enfin, la gestion des sauvegardes par instantané (snapshot) permet de capturer l'état d'une machine virtuelle à un instant donné, garantissant une restauration rapide en cas d'incident.</p>
 
-      <h2>Préparer le support d'installation</h2>
+      <h2 id="preparer-le-support-d-installation">Préparer le support d'installation</h2>
       <p>L'installation de Proxmox VE nécessite de récupérer l'image ISO officielle sur le site du projet. Afin de garantir l'intégrité du fichier téléchargé, il est impératif de vérifier son empreinte cryptographique (SHA256) en la comparant avec celle fournie par l'éditeur.</p>
       <p>Une fois l'image validée, elle doit être transférée sur une clé USB bootable. Cette opération s'effectue à l'aide d'outils graphiques tels que Rufus ou balenaEtcher, ou directement en ligne de commande sous Linux avec l'utilitaire <code>dd</code>.</p>
       <pre><code>sudo dd if=/chemin/vers/proxmox.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
 
-      <h2>Démarrer sur l'installateur</h2>
+      <h2 id="demarrer-sur-l-installateur">Démarrer sur l'installateur</h2>
       <p>Le serveur physique doit être configuré pour démarrer sur le support USB. Au démarrage, le menu GRUB s'affiche et propose plusieurs modes de lancement pour l'installation de l'hyperviseur.</p>
-      <figure><img src="images/proxmox/pve-grub-menu.png" alt="Menu de démarrage GRUB de Proxmox VE" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Menu de démarrage GRUB</figcaption></figure>
+      <figure><a class="labo-zoom" href="images/proxmox/pve-grub-menu.png"><img src="images/proxmox/pve-grub-menu.png" alt="Menu de démarrage GRUB de Proxmox VE" width="1044" height="788" loading="lazy" decoding="async"></a><figcaption>Menu de démarrage GRUB</figcaption></figure>
       <p>L'installateur s'exécute ensuite sous une interface textuelle (TUI) sur les versions récentes, permettant de configurer pas à pas les paramètres fondamentaux du système.</p>
-      <figure><img src="images/proxmox/pve-tui-installer.png" alt="Installateur en mode texte de Proxmox VE" width="739" height="419" loading="lazy" decoding="async"><figcaption>Assistant d'installation en mode texte</figcaption></figure>
+      <figure><a class="labo-zoom" href="images/proxmox/pve-tui-installer.png"><img src="images/proxmox/pve-tui-installer.png" alt="Installateur en mode texte de Proxmox VE" width="739" height="419" loading="lazy" decoding="async"></a><figcaption>Assistant d'installation en mode texte</figcaption></figure>
 
-      <h2>Les étapes de l'installateur</h2>
+      <h2 id="les-etapes-de-l-installateur">Les étapes de l'installateur</h2>
       <p>La première étape consiste à désigner le disque cible qui hébergera le système d'exploitation. Le système de fichiers par défaut est ext4, mais ZFS peut être sélectionné pour bénéficier de fonctionnalités de redondance et de gestion des volumes.</p>
-      <figure><img src="images/proxmox/pve-select-target-disk.png" alt="Sélection du disque cible" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Sélection du disque cible et du système de fichiers</figcaption></figure>
-      <p>Il faut ensuite renseigner le pays, le fuseau horaire ainsi que la disposition du clavier pour assurer la cohérence de la configuration régionale.</p>
-      <figure><img src="images/proxmox/pve-select-location.png" alt="Configuration régionale" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Sélection du pays, du fuseau horaire et de la disposition du clavier</figcaption></figure>
-      <p>L'administrateur définit ensuite le mot de passe du compte root, indispensable pour l'administration système, ainsi qu'une adresse de courrier électronique pour les alertes.</p>
-      <figure><img src="images/proxmox/pve-set-password.png" alt="Définition du mot de passe root" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Saisie du mot de passe root et du courriel d'alerte</figcaption></figure>
+      <figure class="fig-large"><a class="labo-zoom" href="images/proxmox/pve-select-target-disk.png"><img src="images/proxmox/pve-select-target-disk.png" alt="Sélection du disque cible" width="1044" height="788" loading="lazy" decoding="async"></a><figcaption>Sélection du disque cible et du système de fichiers</figcaption></figure>
+      <div class="labo-cote">
+        <p>Il faut ensuite renseigner le pays, le fuseau horaire ainsi que la disposition du clavier pour assurer la cohérence de la configuration régionale.</p>
+        <figure><a class="labo-zoom" href="images/proxmox/pve-select-location.png"><img src="images/proxmox/pve-select-location.png" alt="Configuration régionale" width="1044" height="788" loading="lazy" decoding="async"></a><figcaption>Sélection du pays, du fuseau horaire et de la disposition du clavier</figcaption></figure>
+      </div>
+      <div class="labo-cote">
+        <p>L'administrateur définit ensuite le mot de passe du compte root, indispensable pour l'administration système, ainsi qu'une adresse de courrier électronique pour les alertes.</p>
+        <figure><a class="labo-zoom" href="images/proxmox/pve-set-password.png"><img src="images/proxmox/pve-set-password.png" alt="Définition du mot de passe root" width="1044" height="788" loading="lazy" decoding="async"></a><figcaption>Saisie du mot de passe root et du courriel d'alerte</figcaption></figure>
+      </div>
       <p>La configuration réseau requiert un nom d'hôte qualifié (FQDN), une adresse IP au format CIDR (par exemple <code>192.168.1.10/24</code>), une passerelle par défaut et un serveur DNS.</p>
-      <figure><img src="images/proxmox/pve-setup-network.png" alt="Configuration des paramètres réseau" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Paramétrage réseau de l'hôte</figcaption></figure>
+      <figure class="fig-large"><a class="labo-zoom" href="images/proxmox/pve-setup-network.png"><img src="images/proxmox/pve-setup-network.png" alt="Configuration des paramètres réseau" width="1044" height="788" loading="lazy" decoding="async"></a><figcaption>Paramétrage réseau de l'hôte</figcaption></figure>
       <p>L'assistant présente un récapitulatif complet des paramètres saisis avant de procéder à l'écriture effective sur le support de stockage.</p>
-      <figure><img src="images/proxmox/pve-install-summary.png" alt="Récapitulatif de l'installation" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Écran récapitulatif avant l'installation</figcaption></figure>
-      <p>La phase de copie des paquets s'exécute automatiquement. À son terme, le serveur redémarre pour lancer l'hyperviseur.</p>
-      <figure><img src="images/proxmox/pve-installation.png" alt="Copie des paquets en cours" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Copie des paquets sur le disque cible</figcaption></figure>
+      <figure><a class="labo-zoom" href="images/proxmox/pve-install-summary.png"><img src="images/proxmox/pve-install-summary.png" alt="Récapitulatif de l'installation" width="1044" height="788" loading="lazy" decoding="async"></a><figcaption>Écran récapitulatif avant l'installation</figcaption></figure>
+      <div class="labo-cote">
+        <p>La phase de copie des paquets s'exécute automatiquement. À son terme, le serveur redémarre pour lancer l'hyperviseur.</p>
+        <figure><a class="labo-zoom" href="images/proxmox/pve-installation.png"><img src="images/proxmox/pve-installation.png" alt="Copie des paquets en cours" width="1044" height="788" loading="lazy" decoding="async"></a><figcaption>Copie des paquets sur le disque cible</figcaption></figure>
+      </div>
 
-      <h2>Première connexion à l'interface web</h2>
+      <h2 id="premiere-connexion-a-l-interface-web">Première connexion à l'interface web</h2>
       <p>L'administration de Proxmox VE s'effectue principalement via une interface web accessible en HTTPS sur le port 8006 de l'adresse IP configurée.</p>
-      <figure><img src="images/proxmox/gui-login-window.png" alt="Fenêtre de connexion à l'interface web" width="400" height="196" loading="lazy" decoding="async"><figcaption>Fenêtre de connexion à l'interface web</figcaption></figure>
+      <figure class="fig-petite"><a class="labo-zoom" href="images/proxmox/gui-login-window.png"><img src="images/proxmox/gui-login-window.png" alt="Fenêtre de connexion à l'interface web" width="400" height="196" loading="lazy" decoding="async"></a><figcaption>Fenêtre de connexion à l'interface web</figcaption></figure>
       <p>Le navigateur web émet un avertissement de sécurité en raison du certificat TLS auto-signé généré lors de l'installation, qu'il convient d'accepter pour accéder à l'interface. L'authentification demande le compte root et le mot de passe associé. Le champ « Realm » permet de choisir entre l'authentification Linux PAM (pour le compte root local) et un annuaire externe si celui-ci a été configuré.</p>
 
-      <h2>Les premiers réglages utiles</h2>
+      <h2 id="les-premiers-reglages-utiles">Les premiers réglages utiles</h2>
       <ol>
         <li>Désactiver le dépôt d'entreprise, réservé aux abonnés, et activer le dépôt <code>pve-no-subscription</code> : c'est ce qui fait disparaître l'avertissement affiché à chaque connexion.</li>
         <li>Mettre à jour la liste des paquets et appliquer les mises à jour du système avec <code>apt update</code> puis <code>apt full-upgrade</code>.</li>
@@ -77,7 +98,7 @@
 apt full-upgrade
 pveversion -v</code></pre>
 
-      <h2>Ce que le laboratoire m'a apporté</h2>
+      <h2 id="ce-que-le-laboratoire-m-a-apporte">Ce que le laboratoire m'a apporté</h2>
       <ul>
         <li>J'ai compris le rôle et le fonctionnement d'un hyperviseur de type 1 dans l'architecture d'un réseau d'entreprise.</li>
         <li>J'ai réalisé le déploiement d'un serveur physique, de la préparation de la clé USB jusqu'à la configuration réseau initiale.</li>
@@ -85,6 +106,11 @@ pveversion -v</code></pre>
         <li>J'ai appris à planifier les sauvegardes par instantané et à maintenir l'hyperviseur à jour.</li>
       </ul>
     </article>
+
+    <nav class="labo-suite" aria-label="Autres articles du laboratoire">
+      <a class="labo-prec" href="./index.html"><span><small>← Tous les articles</small><strong>Laboratoire réseau</strong></span></a>
+      <a class="labo-suiv" href="./remplacer-ipfire-par-windows-server.html"><img src="images/ipfire-interface.png" alt="" width="1400" height="1472" loading="lazy" decoding="async"><span><small>Article suivant →</small><strong>Remplacer IPFire par Windows Server 2022</strong></span></a>
+    </nav>
 
     <footer class="labo-foot">
       <p>Captures d'écran issues de la documentation officielle de Proxmox VE (<a href="https://pve.proxmox.com/pve-docs/chapter-pve-installation.html">pve.proxmox.com</a>), utilisées pour illustrer la procédure d'installation.</p>

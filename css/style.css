@@ -254,43 +254,148 @@ footer { border-top: 1px solid var(--line); }
 .footer-inner a:hover { color: var(--green); }
 
 /* ---------- Pages du laboratoire réseau (projets/laboratoire-reseau/) ---------- */
+/* Grille commune aux articles : une marge (numéros d'étape), une colonne de lecture,
+   et le reste de la largeur, où débordent les figures et les commandes. */
+.project-browser,
+.labo-article { --marge: 11rem; width: min(var(--max), calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 6rem; }
 .project-back { display: inline-block; margin-bottom: 3rem; color: var(--cyan); font: .78rem var(--font-mono); }
 .project-back:hover { color: var(--green); }
 
-.project-browser { width: min(900px, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 7rem; }
-.project-browser h1 { margin: .5rem 0 1rem; font-size: clamp(2.5rem, 8vw, 5rem); }
-.project-intro { margin-bottom: 1.5rem; color: var(--muted); }
-.project-article-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: .8rem var(--font-mono); transition: border-color 160ms ease, color 160ms ease; }
-.project-article-link:hover { border-color: var(--green); color: var(--green); }
-.project-article-link span:last-child { color: var(--cyan); }
-.files-toolbar { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font: .7rem var(--font-mono); }
-.project-files { list-style: none; border: 1px solid var(--line); border-top: 0; }
-.project-file + .project-file { border-top: 1px solid var(--line); }
-.project-file a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; background: var(--surface); transition: background 160ms ease; }
-.project-file a:hover { background: var(--surface-2); }
-.project-file-name { overflow-wrap: anywhere; color: var(--text); }
-.project-file-meta { flex: 0 0 auto; color: var(--cyan); font: .68rem var(--font-mono); }
-.files-state { padding: 1.2rem; color: var(--muted); font-size: .9rem; }
+/* Captures : presque toutes sur fond blanc, donc un peu atténuées en thème sombre.
+   Le survol ou le focus leur rend leur pleine luminosité. */
+.labo-article img,
+.labo-carte img { display: block; width: 100%; height: auto; background: var(--surface); transition: filter 200ms ease; }
+[data-theme='dark'] .labo-article img,
+[data-theme='dark'] .labo-carte img { filter: brightness(.84); }
+[data-theme='dark'] .labo-article a:hover img,
+[data-theme='dark'] .labo-article a:focus-visible img,
+[data-theme='dark'] .labo-carte:hover img,
+[data-theme='dark'] .labo-carte:focus-within img { filter: none; }
 
-.labo-article { width: min(780px, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 6rem; }
-.labo-article h1 { margin: .5rem 0 1.2rem; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.08; }
-.labo-article h1.labo-titre-long { font-size: clamp(1.9rem, 5.5vw, 3.2rem); line-height: 1.1; }
-.labo-lead { margin: 0 0 1.2rem; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
-.labo-meta { margin-bottom: 3rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font: .72rem var(--font-mono); }
-.labo-article h2 { margin: 3rem 0 1rem; font-size: 1.5rem; }
-.labo-article p,
-.labo-article li { color: var(--text); line-height: 1.75; }
-.labo-article ul,
-.labo-article ol { padding-left: 1.3rem; }
-.labo-article li { margin: .5rem 0; }
-.labo-article code { padding: .12em .38em; border: 1px solid var(--line); background: var(--surface-2); color: var(--cyan); font: .85em var(--font-mono); }
-.labo-article pre { overflow-x: auto; margin: 1.5rem 0; padding: 1rem 1.2rem; border: 1px solid var(--line); background: var(--surface-2); }
-.labo-article pre code { padding: 0; border: 0; background: none; color: var(--green); }
-.labo-article figure { margin: 2rem 0; }
-.labo-article img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--surface); }
-.labo-article figcaption { margin-top: .7rem; color: var(--muted); font: .72rem var(--font-mono); }
-.labo-foot { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.7; }
-.labo-foot a { color: var(--cyan); }
+/* Page d'entrée */
+.project-browser h1 { margin: .5rem 0 1.5rem; font-size: clamp(2.7rem, 9.5vw, 6.6rem); line-height: 1; letter-spacing: -.04em; }
+.project-intro { max-width: 40rem; margin-bottom: 4.5rem; color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.6; }
+
+/* La classe .project-article-link reste sur les cartes : c'est elle que vise animations.js. */
+.labo-carte { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-bottom: 2rem; }
+.labo-carte-image { overflow: hidden; border: 1px solid var(--line); transition: border-color 200ms ease; }
+.labo-carte-image img { height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.labo-carte-texte { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 2rem 2.5rem; border: 1px solid var(--line); border-left: 0; background: var(--surface); transition: border-color 200ms ease; }
+.labo-carte:hover > div,
+.labo-carte:focus-within > div { border-color: var(--green); }
+.labo-carte-meta { color: var(--cyan); font: .74rem/1.5 var(--font-mono); }
+.labo-carte h2 { margin: .8rem 0 1rem; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.02em; }
+.labo-carte-texte > p:not(.labo-carte-meta) { color: var(--muted); }
+.labo-carte a { margin-top: 1.6rem; color: var(--green); font: .85rem var(--font-mono); text-decoration: underline; text-underline-offset: .35em; }
+.labo-carte a::after { content: ''; position: absolute; inset: 0; } /* toute la carte est cliquable */
+.labo-carte a:focus-visible { outline: none; }
+.labo-carte a:focus-visible::after { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+/* Liste brute des fichiers, repliée en bas de page */
+.labo-fichiers { margin-top: 5rem; border-top: 1px solid var(--line); font-size: .85rem; }
+.files-toolbar { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; color: var(--muted); font: .74rem var(--font-mono); cursor: pointer; list-style: none; }
+.files-toolbar::-webkit-details-marker { display: none; }
+.files-toolbar span:first-child::before { content: '+'; display: inline-block; width: 1.4em; color: var(--green); }
+.labo-fichiers[open] .files-toolbar span:first-child::before { content: '−'; }
+.files-toolbar:hover { color: var(--text); }
+.project-files { list-style: none; }
+.project-file { border-top: 1px solid var(--line); }
+.project-file a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; }
+.project-file a:hover .project-file-name { color: var(--green); }
+.project-file-name { overflow-wrap: anywhere; color: var(--muted); }
+.project-file-meta { flex: 0 0 auto; color: var(--cyan); font: .68rem var(--font-mono); }
+.files-state { padding: .6rem 0 1.2rem; color: var(--muted); }
+
+/* Articles : en-tête */
+.labo-article h1 { max-width: 18ch; margin: .5rem 0 1.8rem; font-size: clamp(2.3rem, 7vw, 4.8rem); line-height: 1.03; letter-spacing: -.035em; }
+.labo-article .labo-lead { max-width: 46rem; margin-bottom: 1.8rem; color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.25rem); line-height: 1.65; }
+.labo-article .labo-meta { max-width: none; margin-bottom: 2.5rem; color: var(--cyan); font: .78rem/1.6 var(--font-mono); }
+.labo-ouverture { overflow: hidden; border: 1px solid var(--line); }
+.labo-ouverture img { aspect-ratio: 2 / 1; object-fit: cover; object-position: top; }
+
+/* Sommaire */
+.labo-sommaire { display: grid; grid-template-columns: var(--marge) minmax(0, 1fr); padding: 2.2rem 0; border-bottom: 1px solid var(--line); }
+.labo-article .labo-sommaire p { color: var(--muted); font: .78rem/2.2 var(--font-mono); }
+.labo-article .labo-sommaire ol { columns: 2; column-gap: 2.5rem; padding: 0; list-style: none; counter-reset: sommaire; }
+.labo-article .labo-sommaire li { margin: 0; break-inside: avoid; counter-increment: sommaire; }
+.labo-sommaire a { display: flex; gap: 1rem; padding: .35rem 0; line-height: 1.5; text-decoration: underline transparent; text-underline-offset: .3em; transition: color 160ms ease, text-decoration-color 160ms ease; }
+.labo-sommaire a::before { content: counter(sommaire, decimal-leading-zero); color: var(--green); font: .78rem/1.9 var(--font-mono); }
+.labo-sommaire a:hover { color: var(--green); text-decoration-color: currentColor; }
+
+/* Corps : les marges ne fusionnent pas dans une grille, l'espacement vient donc du haut seul.
+   Les blocs restent enfants directs d'<article> : animations.js les révèle un par un. */
+.labo-article article { display: grid; grid-template-columns: [large-start] var(--marge) [texte-start] minmax(0, 42rem) [texte-end] minmax(0, 1fr) [large-end]; counter-reset: etape figure; }
+.labo-article article > * { grid-column: texte; margin-top: 1.4rem; }
+.labo-article article > h2 { grid-column: large; display: grid; grid-template-columns: var(--marge) minmax(0, 1fr); align-items: baseline; margin-top: 6rem; margin-bottom: .4rem; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; counter-increment: etape; }
+.labo-article article > h2:first-child { margin-top: 4.5rem; }
+.labo-article article > h2::before { content: counter(etape, decimal-leading-zero); color: var(--green); font: 1rem var(--font-mono); letter-spacing: 0; }
+.labo-article article > h2:target { color: var(--green); }
+.labo-article article p,
+.labo-article article li { font-size: 1.06rem; line-height: 1.8; text-wrap: pretty; }
+.labo-article article ul,
+.labo-article article ol { padding-left: 1.3rem; }
+.labo-article article li + li { margin-top: .7rem; }
+.labo-article article li::marker { color: var(--green); }
+.labo-article code { padding: .12em .38em; border: 1px solid var(--line); background: var(--surface-2); color: var(--cyan); font: .85em var(--font-mono); white-space: nowrap; }
+.labo-article article > pre { grid-column: texte-start / large-end; overflow-x: auto; margin: 2rem 0 .8rem; padding: 1.3rem 1.5rem; border: 1px solid var(--line); background: var(--surface-2); line-height: 1.8; }
+.labo-article pre code { padding: 0; border: 0; background: none; color: var(--green); white-space: pre; }
+
+/* Figures : colonne de lecture par défaut ; .fig-large déborde à droite, .fig-petite garde
+   la taille réelle, .labo-duo en réunit deux, .labo-cote place le texte à côté de l'image. */
+.labo-article article > figure,
+.labo-article article > .labo-duo,
+.labo-article article > .labo-cote { margin-top: 2.6rem; margin-bottom: 1.4rem; }
+.labo-article article > .fig-large,
+.labo-article article > .labo-cote { grid-column: texte-start / large-end; }
+.labo-article .fig-petite { max-width: 400px; }
+.labo-article article > .labo-duo { grid-column: large; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.labo-cote { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2rem; align-items: center; }
+.labo-article figure { counter-increment: figure; }
+.labo-zoom { position: relative; display: block; border: 1px solid var(--line); transition: border-color 200ms ease; }
+.labo-zoom::after { content: 'Agrandir'; content: 'Agrandir' / ''; position: absolute; right: 0; bottom: 0; padding: .4rem .7rem; background: var(--bg); color: var(--green); font: .74rem var(--font-mono); opacity: 0; transition: opacity 200ms ease; }
+.labo-zoom:hover,
+.labo-zoom:focus-visible { border-color: var(--green); }
+.labo-zoom:hover::after,
+.labo-zoom:focus-visible::after { opacity: 1; }
+.labo-article figcaption { margin-top: .8rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.labo-article figcaption::before { content: 'Fig. ' counter(figure); margin-right: .8em; color: var(--green); font: .78rem var(--font-mono); }
+
+/* Article précédent / suivant, puis crédits */
+.labo-suite { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 7rem; }
+.labo-suite a { display: flex; align-items: center; gap: 1.3rem; min-height: 8rem; padding: 1.3rem; border: 1px solid var(--line); background: var(--surface); transition: border-color 200ms ease; }
+.labo-suite a:hover,
+.labo-suite a:focus-visible { border-color: var(--green); }
+.labo-suite .labo-suiv { flex-direction: row-reverse; justify-content: space-between; }
+.labo-suite .labo-suiv span { margin-right: auto; }
+.labo-suite img { flex: none; width: 8.5rem; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.labo-suite small { display: block; margin-bottom: .5rem; color: var(--cyan); font: .76rem var(--font-mono); }
+.labo-suite strong { display: block; font-size: 1.15rem; line-height: 1.3; }
+.labo-foot { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .85rem; line-height: 1.7; }
+.labo-article .labo-foot p { max-width: 46rem; margin-bottom: .6rem; color: var(--muted); }
+.labo-foot a { color: var(--cyan); text-decoration: underline; text-underline-offset: .25em; }
+
+@media (max-width: 900px) {
+  .project-browser,
+  .labo-article { --marge: 0rem; }
+  .labo-carte,
+  .labo-sommaire,
+  .labo-article article > h2,
+  .labo-cote { grid-template-columns: minmax(0, 1fr); }
+  .labo-carte-texte { padding: 1.6rem; border-top: 0; border-left: 1px solid var(--line); }
+  .labo-article article > h2 { gap: .6rem; margin-top: 4.5rem; }
+  .labo-cote { gap: 1.6rem; }
+}
+
+@media (max-width: 600px) {
+  .project-intro { margin-bottom: 3rem; }
+  .labo-ouverture img { aspect-ratio: 4 / 3; }
+  .labo-article .labo-sommaire ol { columns: 1; }
+  .labo-article article > .labo-duo,
+  .labo-suite { grid-template-columns: minmax(0, 1fr); }
+  .labo-suite { margin-top: 5rem; }
+  .labo-suite a { min-height: 0; }
+  .labo-suite img { width: 6rem; }
+}
 
 @keyframes blink { 50% { opacity: 0; } }
 
