@@ -27,7 +27,10 @@ project_directory: projets/laboratoire-reseau/
     .project-back { display: inline-block; margin-bottom: 3rem; color: var(--cyan); font: .78rem var(--font-mono); }
     .project-back:hover { color: var(--green); }
     .project-browser h1 { margin: .5rem 0 1rem; font-size: clamp(2.5rem, 8vw, 5rem); }
-    .project-intro { margin-bottom: 2.5rem; color: var(--muted); }
+    .project-intro { margin-bottom: 1.5rem; color: var(--muted); }
+    .project-article-link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; padding: 1.1rem 1.2rem; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: .8rem var(--font-mono); transition: border-color 160ms ease, color 160ms ease; }
+    .project-article-link:hover { border-color: var(--green); color: var(--green); }
+    .project-article-link span:last-child { color: var(--cyan); }
     .files-toolbar { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border: 1px solid var(--line); background: var(--surface-2); color: var(--muted); font: .7rem var(--font-mono); }
     .project-files { list-style: none; border: 1px solid var(--line); border-top: 0; }
     .project-file + .project-file { border-top: 1px solid var(--line); }
@@ -50,6 +53,7 @@ project_directory: projets/laboratoire-reseau/
     <p class="eyebrow">/home/quentin/projets/laboratoire-reseau</p>
     <h1>Laboratoire réseau</h1>
     <p class="project-intro">Fichiers et sous-dossiers déposés dans ce répertoire.</p>
+    <a class="project-article-link" href="./montage-proxmox-serveur.html"><span>Installer Proxmox VE sur un serveur — article</span><span>↗</span></a>
     <!-- {% assign project_files = site.static_files | where_exp: "file", "file.path contains page.project_directory" | where_exp: "file", "file.name != 'index.html'" | sort: "path" %} -->
     <div class="files-toolbar"><span>CONTENU DU PROJET</span><span data-file-count>{{ project_files.size }} fichier(s)</span></div>
     <ul class="project-files" data-project-files aria-live="polite">
