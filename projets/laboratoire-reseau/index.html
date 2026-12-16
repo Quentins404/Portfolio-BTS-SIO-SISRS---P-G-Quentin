@@ -22,6 +22,7 @@ project_directory: projets/laboratoire-reseau/
     })();
   </script>
   <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="animations.css">
   <style>
     .project-browser { width: min(900px, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 7rem; }
     .project-back { display: inline-block; margin-bottom: 3rem; color: var(--cyan); font: .78rem var(--font-mono); }
@@ -48,10 +49,12 @@ project_directory: projets/laboratoire-reseau/
   </style>
 </head>
 <body>
+  <div id="progression" aria-hidden="true"></div>
+  <div class="fond-motes" aria-hidden="true"></div>
   <main class="project-browser">
     <a class="project-back" href="../../index.html#projets">← Retour aux projets</a>
-    <p class="eyebrow">/home/quentin/projets/laboratoire-reseau</p>
-    <h1>Laboratoire réseau</h1>
+    <p class="eyebrow curseur">/home/quentin/projets/laboratoire-reseau</p>
+    <h1 data-decode>Laboratoire réseau</h1>
     <p class="project-intro">Fichiers et sous-dossiers déposés dans ce répertoire.</p>
     <a class="project-article-link" href="./montage-proxmox-serveur.html"><span>Installer Proxmox VE sur un serveur — article</span><span>↗</span></a>
     <!-- {% assign project_files = site.static_files | where_exp: "file", "file.path contains page.project_directory" | where_exp: "file", "file.name != 'index.html'" | sort: "path" %} -->
@@ -74,5 +77,6 @@ project_directory: projets/laboratoire-reseau/
       fileCount.textContent = 'À générer';
     }
   </script>
+  <script src="animations.js" defer></script>
 </body>
 </html>
