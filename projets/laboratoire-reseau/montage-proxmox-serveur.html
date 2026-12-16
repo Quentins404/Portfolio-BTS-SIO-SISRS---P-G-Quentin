@@ -18,6 +18,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="animations.css">
   <style>
     .labo-article { width: min(780px, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 6rem; }
     .project-back { display: inline-block; margin-bottom: 3rem; color: var(--cyan); font: .78rem var(--font-mono); }
@@ -45,10 +46,12 @@
   </style>
 </head>
 <body>
+  <div id="progression" aria-hidden="true"></div>
+  <div class="fond-motes" aria-hidden="true"></div>
   <main class="labo-article">
     <a class="project-back" href="./index.html">← Retour au laboratoire réseau</a>
-    <p class="eyebrow">/home/quentin/projets/laboratoire-reseau</p>
-    <h1>Installer Proxmox VE sur un serveur</h1>
+    <p class="eyebrow curseur">/home/quentin/projets/laboratoire-reseau</p>
+    <h1 data-decode>Installer Proxmox VE sur un serveur</h1>
     <p class="labo-lead">Mise en service d'un hyperviseur de type 1 sur un serveur physique : préparation du support d'installation, paramétrage de l'assistant, première connexion à l'interface web et réglages indispensables avant de créer la moindre machine virtuelle.</p>
     <p class="labo-meta">Laboratoire réseau · Proxmox VE · installation sur serveur nu</p>
 
@@ -112,5 +115,6 @@ pveversion -v</code></pre>
       <p><a href="./index.html">← Laboratoire réseau</a> · <a href="../../index.html#projets">Projets</a></p>
     </footer>
   </main>
+  <script src="animations.js" defer></script>
 </body>
 </html>
