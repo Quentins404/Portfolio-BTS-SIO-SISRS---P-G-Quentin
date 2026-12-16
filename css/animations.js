@@ -4,14 +4,18 @@
 (function () {
   'use strict';
 
-  var CIBLES = '.apparait, .apparait-1, .apparait-2, .apparait-3, .apparait-4, .apparait-5';
-
   function tous(selecteur) {
     return Array.prototype.slice.call(document.querySelectorAll(selecteur));
   }
 
   function borne(valeur, mini, maxi) {
     return Math.min(Math.max(valeur, mini), maxi);
+  }
+
+  /* Moins de mouvement : on ne marque rien et on s'arrête. Le contenu reste affiché
+     tel quel, sans aucune animation (pas même une transition de 0,01 ms). */
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
   }
 
   /* Marquage des blocs à révéler. Fait ici, et pas dans le HTML, pour deux raisons :
@@ -21,18 +25,12 @@
                   '.project-browser > .files-toolbar, .project-browser > .project-files, ' +
                   '.labo-article > .labo-lead, .labo-article > .labo-meta, ' +
                   '.labo-article article > *';
-  tous(A_REVELER).forEach(function (el, rang) {
+  var cibles = tous(A_REVELER);
+  cibles.forEach(function (el, rang) {
     el.classList.add('apparait', 'apparait-' + ((rang % 5) + 1));
   });
 
-  /* Moins de mouvement : on rend tout visible immédiatement et on s'arrête. */
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    tous(CIBLES).forEach(function (el) { el.classList.add('visible'); });
-    return;
-  }
-
   /* 1. Révélation au défilement (repli : tout visible si l'observateur manque) */
-  var cibles = tous(CIBLES);
   if (!('IntersectionObserver' in window)) {
     cibles.forEach(function (el) { el.classList.add('visible'); });
   } else if (cibles.length) {
@@ -70,7 +68,9 @@
     majBarre();
   }
 
-  /* 3. Décodage des titres : caractères aléatoires, puis stabilisation de gauche à droite */
+  /* 3. Décodage des titres : caractères aléatoires, puis stabilisation de gauche à droite.
+     Les espaces restent en place (le titre ne se recompose pas à chaque image), et le vrai
+     titre est exposé via aria-label pendant l'animation pour ne pas faire lire du bruit. */
   var ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#@%&';
   var DUREE = 700;
   tous('[data-decode]').forEach(function (el) {
@@ -78,6 +78,12 @@
     if (!final) { return; }
     var longueur = final.length;
     var depart = null;
+    var avaitLibelle = el.hasAttribute('aria-label');
+    if (!avaitLibelle) { el.setAttribute('aria-label', final); }
+    var terminer = function () {
+      el.textContent = final;
+      if (!avaitLibelle) { el.removeAttribute('aria-label'); }
+    };
     var etape = function (horodatage) {
       if (depart === null) { depart = horodatage; }
       var ecoule = horodatage - depart;
@@ -85,13 +91,14 @@
       var fixees = Math.floor(avancement * longueur);
       var rendu = '';
       for (var j = 0; j < longueur; j++) {
-        rendu += (j < fixees)
-          ? final.charAt(j)
+        var car = final.charAt(j);
+        rendu += (j < fixees || /\s/.test(car))
+          ? car
           : ALPHABET.charAt(Math.floor(Math.random() * ALPHABET.length));
       }
       el.textContent = rendu;
       if (ecoule < DUREE) { window.requestAnimationFrame(etape); }
-      else { el.textContent = final; }
+      else { terminer(); }
     };
     window.requestAnimationFrame(etape);
   });

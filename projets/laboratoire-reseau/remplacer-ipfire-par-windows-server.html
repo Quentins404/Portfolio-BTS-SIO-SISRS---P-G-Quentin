@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08100e">
   <meta name="description" content="Remplacer IPFire par un Windows Server 2022 dans un laboratoire virtualisé : AD DS, DNS, DHCP, routage NAT et pare-feu.">
-  <title>Remplacer IPFire par Windows Server 2022 | Projets</title>
+  <title>Remplacer IPFire par Windows Server 2022 | Laboratoire réseau</title>
   <script>
     // Reprend le thème choisi sur la page principale (même clé localStorage).
     (function () {
@@ -17,33 +17,9 @@
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
+  <link rel="icon" type="image/x-icon" href="../../pf_favicon.ico">
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/animations.css">
-  <style>
-    .labo-article { width: min(780px, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 6rem; }
-    .project-back { display: inline-block; margin-bottom: 3rem; color: var(--cyan); font: .78rem var(--font-mono); }
-    .project-back:hover { color: var(--green); }
-    .labo-article h1 { margin: .5rem 0 1.2rem; font-size: clamp(1.9rem, 5.5vw, 3.2rem); line-height: 1.1; }
-    .labo-lead { margin: 0 0 1.2rem; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
-    .labo-meta { margin-bottom: 3rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font: .72rem var(--font-mono); }
-    .labo-article h2 { margin: 3rem 0 1rem; font-size: 1.5rem; }
-    .labo-article p, .labo-article li { color: var(--text); line-height: 1.75; }
-    .labo-article ul, .labo-article ol { padding-left: 1.3rem; }
-    .labo-article li { margin: .5rem 0; }
-    .labo-article code { padding: .12em .38em; border: 1px solid var(--line); background: var(--surface-2); color: var(--cyan); font: .85em var(--font-mono); }
-    .labo-article pre { overflow-x: auto; margin: 1.5rem 0; padding: 1rem 1.2rem; border: 1px solid var(--line); background: var(--surface-2); }
-    .labo-article pre code { padding: 0; border: 0; background: none; color: var(--green); }
-    .labo-article figure { margin: 2rem 0; }
-    .labo-article img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--surface); }
-    .labo-article figcaption { margin-top: .7rem; color: var(--muted); font: .72rem var(--font-mono); }
-    .labo-foot { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.7; }
-    .labo-foot a { color: var(--cyan); }
-    @media (max-width: 600px) {
-      .labo-article { width: min(100% - 2rem, 780px); padding-top: 2rem; }
-      .project-back { margin-bottom: 2rem; }
-      .labo-article h2 { margin-top: 2.4rem; }
-    }
-  </style>
 </head>
 <body>
   <div id="progression" aria-hidden="true"></div>
@@ -51,7 +27,7 @@
   <main class="labo-article">
     <a class="project-back" href="./index.html">← Retour au laboratoire réseau</a>
     <p class="eyebrow curseur">/home/quentin/projets/laboratoire-reseau</p>
-    <h1 data-decode>Remplacer IPFire par Windows Server 2022</h1>
+    <h1 class="labo-titre-long" data-decode>Remplacer IPFire par Windows Server 2022</h1>
     <p class="labo-lead">Deux cartes réseau virtuelles, un contrôleur de domaine et le service d'accès distant : faire tenir dans un seul serveur Windows ce qu'une passerelle IPFire assurait, pour comprendre chaque brique d'une chaîne de routage.</p>
     <p class="labo-meta">Laboratoire virtualisé · Proxmox · Windows Server 2022 · AD DS, DNS, DHCP, RRAS</p>
 
@@ -59,8 +35,8 @@
       <h2>Ce qu'IPFire assurait</h2>
       <p>IPFire était déployé comme passerelle à inspection d'état. La solution proposait une segmentation stricte du trafic en zones : Rouge pour l'extérieur, Verte pour le réseau interne, Bleue pour le Wi-Fi et Orange pour la zone démilitarisée. Le routage entre zones était géré par un moteur NAT et des règles de redirection de ports, configurés depuis une interface web.</p>
       <p>En plus du routage, IPFire intégrait un proxy DNS récursif, un serveur DHCP avec baux statiques, le moteur de prévention d'intrusion Suricata, un serveur proxy web Squid avec filtrage de contenu, et de la qualité de service pour prioriser les flux critiques. Son module VPN couvre IPsec, WireGuard et OpenVPN.</p>
-      <figure><img src="images/ipfire-interface.png" alt="Tableau de bord d'IPFire montrant les zones et l'état des liaisons"><figcaption>L'interface d'IPFire : zones, état des liaisons et tunnels — capture issue de la documentation officielle du projet</figcaption></figure>
-      <figure><img src="images/ipfire-dhcp.png" alt="Formulaire de configuration du serveur DHCP d'IPFire"><figcaption>Le paramétrage du serveur DHCP dans IPFire</figcaption></figure>
+      <figure><img src="images/ipfire-interface.png" alt="Tableau de bord d'IPFire montrant les zones et l'état des liaisons" width="1400" height="1472" loading="lazy" decoding="async"><figcaption>L'interface d'IPFire : zones, état des liaisons et tunnels — capture issue de la documentation officielle du projet</figcaption></figure>
+      <figure><img src="images/ipfire-dhcp.png" alt="Formulaire de configuration du serveur DHCP d'IPFire" width="793" height="184" loading="lazy" decoding="async"><figcaption>Le paramétrage du serveur DHCP dans IPFire</figcaption></figure>
 
       <h2>Pourquoi le remplacer par Windows Server 2022</h2>
       <p>L'objectif était pédagogique : réunir sur un seul serveur l'annuaire et les services réseau, en confiant le routage au service d'accès distant (RRAS) du système. Autrement dit, refaire le travail d'une passerelle avec des rôles Windows, pour voir ce que chaque fonction recouvre réellement.</p>
@@ -76,9 +52,9 @@
 
       <h2>Installer les rôles</h2>
       <p>L'ajout se fait depuis le Gestionnaire de serveur, ou directement en PowerShell pour le rôle d'accès distant et ses outils :</p>
-      <pre>Install-WindowsFeature -Name RemoteAccess, Routing -IncludeManagementTools</pre>
+      <pre><code>Install-WindowsFeature -Name RemoteAccess, Routing -IncludeManagementTools</code></pre>
       <p>Les rôles AD DS, DNS et DHCP s'ajoutent de la même manière. Le serveur est ensuite promu contrôleur de domaine, ce qui crée la zone <code>srv-labo.local</code> et raccorde le service DNS à l'annuaire.</p>
-      <figure><img src="images/rras-01-role-demande.png" alt="Ajout du rôle d'accès distant dans le Gestionnaire de serveur"><figcaption>L'ajout du rôle d'accès distant, avec les fonctionnalités de routage proposées automatiquement</figcaption></figure>
+      <figure><img src="images/rras-01-role-demande.png" alt="Ajout du rôle d'accès distant dans le Gestionnaire de serveur" width="1002" height="716" loading="lazy" decoding="async"><figcaption>L'ajout du rôle d'accès distant, avec les fonctionnalités de routage proposées automatiquement</figcaption></figure>
 
       <h2>Configurer le routage et le NAT</h2>
       <p>L'assistant RRAS se lance depuis le Gestionnaire de serveur. Deux choix comptent :</p>
@@ -86,21 +62,21 @@
         <li><strong>Deploy VPN only</strong> — contre-intuitif, mais c'est l'option à prendre pour obtenir un routeur.</li>
         <li><strong>Custom configuration</strong>, puis cocher <strong>NAT</strong> et <strong>LAN routing</strong> : c'est ce qui autorise le serveur à masquer le réseau interne derrière l'adresse de l'interface externe.</li>
       </ol>
-      <figure><img src="images/rras-02-configuration.png" alt="Assistant RRAS, choix de la configuration personnalisée"><figcaption>La configuration personnalisée du service d'accès distant</figcaption></figure>
-      <figure><img src="images/rras-03-nat-lan.png" alt="Cases NAT et routage LAN cochées"><figcaption>Activation du NAT et du routage LAN</figcaption></figure>
+      <figure><img src="images/rras-02-configuration.png" alt="Assistant RRAS, choix de la configuration personnalisée" width="1402" height="933" loading="lazy" decoding="async"><figcaption>La configuration personnalisée du service d'accès distant</figcaption></figure>
+      <figure><img src="images/rras-03-nat-lan.png" alt="Cases NAT et routage LAN cochées" width="1202" height="810" loading="lazy" decoding="async"><figcaption>Activation du NAT et du routage LAN</figcaption></figure>
       <p>Vient ensuite le point qu'on oublie : déclarer à RRAS qui est qui. Sous <strong>IPv4 &gt; NAT</strong>, la commande <strong>New Interface</strong> s'applique à chaque carte, séparément — l'interface interne est déclarée réseau <em>privé</em>, l'interface externe réseau <em>public</em>.</p>
-      <figure><img src="images/rras-04-interfaces.png" alt="Affectation des cartes aux réseaux interne et externe"><figcaption>L'affectation des cartes aux réseaux interne et externe</figcaption></figure>
-      <figure><img src="images/rras-05-prive-public.png" alt="Choix du type d'interface, privée ou publique"><figcaption>Chaque interface doit être classée privée ou publique</figcaption></figure>
+      <figure><img src="images/rras-04-interfaces.png" alt="Affectation des cartes aux réseaux interne et externe" width="1202" height="744" loading="lazy" decoding="async"><figcaption>L'affectation des cartes aux réseaux interne et externe</figcaption></figure>
+      <figure><img src="images/rras-05-prive-public.png" alt="Choix du type d'interface, privée ou publique" width="1540" height="1024" loading="lazy" decoding="async"><figcaption>Chaque interface doit être classée privée ou publique</figcaption></figure>
       <p>Reste à activer le transfert d'IP, sans quoi le serveur reçoit les paquets sans les relayer :</p>
-      <pre>Get-NetIPInterface | select InterfaceAlias, Forwarding
-Set-NetIPInterface -Forwarding Enabled -InterfaceAlias "Ethernet","Ethernet 2"</pre>
+      <pre><code>Get-NetIPInterface | select InterfaceAlias, Forwarding
+Set-NetIPInterface -Forwarding Enabled -InterfaceAlias "Ethernet","Ethernet 2"</code></pre>
       <p>Le service DHCP distribue les adresses du réseau interne, et le DNS résout les noms de l'annuaire comme ceux de l'extérieur. RRAS embarque aussi son propre relais DHCP et un proxy DNS, suffisants pour un laboratoire qui n'aurait pas ces rôles installés.</p>
-      <figure><img src="images/rras-06-dhcp-dns.png" alt="Service DHCP et proxy DNS intégrés au NAT"><figcaption>Le relais DHCP et le proxy DNS intégrés au NAT</figcaption></figure>
+      <figure><img src="images/rras-06-dhcp-dns.png" alt="Service DHCP et proxy DNS intégrés au NAT" width="1202" height="899" loading="lazy" decoding="async"><figcaption>Le relais DHCP et le proxy DNS intégrés au NAT</figcaption></figure>
 
       <h2>Le pare-feu Windows à la place des règles d'IPFire</h2>
-      <p>Le filtrage se fait dans le pare-feu Windows Defender avec sécurité avancée : règles entrantes et sortantes, et trois profils selon l'emplacement du réseau ( domaine, privé, public ). Les règles utiles au laboratoire autorisent le DHCP et le DNS en entrée depuis le réseau interne, et laissent sortir le web côté externe.</p>
+      <p>Le filtrage se fait dans le pare-feu Windows Defender avec sécurité avancée : règles entrantes et sortantes, et trois profils selon l'emplacement du réseau (domaine, privé, public). Les règles utiles au laboratoire autorisent le DHCP et le DNS en entrée depuis le réseau interne, et laissent sortir le web côté externe.</p>
       <p>L'assistant RRAS prévient parfois qu'aucun port n'a pu être ouvert pour le routage. Dans ce cas, les règles concernées se réactivent en une commande :</p>
-      <pre>Get-NetFirewallRule -DisplayGroup *routing* | Enable-NetFirewallRule</pre>
+      <pre><code>Get-NetFirewallRule -DisplayGroup *routing* | Enable-NetFirewallRule</code></pre>
       <p>C'est la limite de l'exercice : là où IPFire propose une règle lisible par zone, Windows demande de retrouver un groupe de règles et de le réactiver.</p>
 
       <h2>Vérification</h2>

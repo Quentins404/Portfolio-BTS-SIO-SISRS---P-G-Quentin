@@ -17,33 +17,9 @@
       document.documentElement.setAttribute('data-theme', theme);
     })();
   </script>
+  <link rel="icon" type="image/x-icon" href="../../pf_favicon.ico">
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/animations.css">
-  <style>
-    .labo-article { width: min(780px, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 6rem; }
-    .project-back { display: inline-block; margin-bottom: 3rem; color: var(--cyan); font: .78rem var(--font-mono); }
-    .project-back:hover { color: var(--green); }
-    .labo-article h1 { margin: .5rem 0 1.2rem; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.08; }
-    .labo-lead { margin: 0 0 1.2rem; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
-    .labo-meta { margin-bottom: 3rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font: .72rem var(--font-mono); }
-    .labo-article h2 { margin: 3rem 0 1rem; font-size: 1.5rem; }
-    .labo-article p, .labo-article li { color: var(--text); line-height: 1.75; }
-    .labo-article ul, .labo-article ol { padding-left: 1.3rem; }
-    .labo-article li { margin: .5rem 0; }
-    .labo-article code { padding: .12em .38em; border: 1px solid var(--line); background: var(--surface-2); color: var(--cyan); font: .85em var(--font-mono); }
-    .labo-article pre { overflow-x: auto; margin: 1.5rem 0; padding: 1rem 1.2rem; border: 1px solid var(--line); background: var(--surface-2); }
-    .labo-article pre code { padding: 0; border: 0; background: none; color: var(--green); }
-    .labo-article figure { margin: 2rem 0; }
-    .labo-article img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--surface); }
-    .labo-article figcaption { margin-top: .7rem; color: var(--muted); font: .72rem var(--font-mono); }
-    .labo-foot { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.7; }
-    .labo-foot a { color: var(--cyan); }
-    @media (max-width: 600px) {
-      .labo-article { width: min(100% - 2rem, 780px); padding-top: 2rem; }
-      .project-back { margin-bottom: 2rem; }
-      .labo-article h2 { margin-top: 2.4rem; }
-    }
-  </style>
 </head>
 <body>
   <div id="progression" aria-hidden="true"></div>
@@ -67,27 +43,27 @@
 
       <h2>Démarrer sur l'installateur</h2>
       <p>Le serveur physique doit être configuré pour démarrer sur le support USB. Au démarrage, le menu GRUB s'affiche et propose plusieurs modes de lancement pour l'installation de l'hyperviseur.</p>
-      <figure><img src="images/proxmox/pve-grub-menu.png" alt="Menu de démarrage GRUB de Proxmox VE"><figcaption>Menu de démarrage GRUB</figcaption></figure>
+      <figure><img src="images/proxmox/pve-grub-menu.png" alt="Menu de démarrage GRUB de Proxmox VE" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Menu de démarrage GRUB</figcaption></figure>
       <p>L'installateur s'exécute ensuite sous une interface textuelle (TUI) sur les versions récentes, permettant de configurer pas à pas les paramètres fondamentaux du système.</p>
-      <figure><img src="images/proxmox/pve-tui-installer.png" alt="Installateur en mode texte de Proxmox VE"><figcaption>Assistant d'installation en mode texte</figcaption></figure>
+      <figure><img src="images/proxmox/pve-tui-installer.png" alt="Installateur en mode texte de Proxmox VE" width="739" height="419" loading="lazy" decoding="async"><figcaption>Assistant d'installation en mode texte</figcaption></figure>
 
       <h2>Les étapes de l'installateur</h2>
       <p>La première étape consiste à désigner le disque cible qui hébergera le système d'exploitation. Le système de fichiers par défaut est ext4, mais ZFS peut être sélectionné pour bénéficier de fonctionnalités de redondance et de gestion des volumes.</p>
-      <figure><img src="images/proxmox/pve-select-target-disk.png" alt="Sélection du disque cible"><figcaption>Sélection du disque cible et du système de fichiers</figcaption></figure>
+      <figure><img src="images/proxmox/pve-select-target-disk.png" alt="Sélection du disque cible" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Sélection du disque cible et du système de fichiers</figcaption></figure>
       <p>Il faut ensuite renseigner le pays, le fuseau horaire ainsi que la disposition du clavier pour assurer la cohérence de la configuration régionale.</p>
-      <figure><img src="images/proxmox/pve-select-location.png" alt="Configuration régionale"><figcaption>Sélection du pays, du fuseau horaire et de la disposition du clavier</figcaption></figure>
+      <figure><img src="images/proxmox/pve-select-location.png" alt="Configuration régionale" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Sélection du pays, du fuseau horaire et de la disposition du clavier</figcaption></figure>
       <p>L'administrateur définit ensuite le mot de passe du compte root, indispensable pour l'administration système, ainsi qu'une adresse de courrier électronique pour les alertes.</p>
-      <figure><img src="images/proxmox/pve-set-password.png" alt="Définition du mot de passe root"><figcaption>Saisie du mot de passe root et du courriel d'alerte</figcaption></figure>
+      <figure><img src="images/proxmox/pve-set-password.png" alt="Définition du mot de passe root" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Saisie du mot de passe root et du courriel d'alerte</figcaption></figure>
       <p>La configuration réseau requiert un nom d'hôte qualifié (FQDN), une adresse IP au format CIDR (par exemple <code>192.168.1.10/24</code>), une passerelle par défaut et un serveur DNS.</p>
-      <figure><img src="images/proxmox/pve-setup-network.png" alt="Configuration des paramètres réseau"><figcaption>Paramétrage réseau de l'hôte</figcaption></figure>
+      <figure><img src="images/proxmox/pve-setup-network.png" alt="Configuration des paramètres réseau" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Paramétrage réseau de l'hôte</figcaption></figure>
       <p>L'assistant présente un récapitulatif complet des paramètres saisis avant de procéder à l'écriture effective sur le support de stockage.</p>
-      <figure><img src="images/proxmox/pve-install-summary.png" alt="Récapitulatif de l'installation"><figcaption>Écran récapitulatif avant l'installation</figcaption></figure>
+      <figure><img src="images/proxmox/pve-install-summary.png" alt="Récapitulatif de l'installation" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Écran récapitulatif avant l'installation</figcaption></figure>
       <p>La phase de copie des paquets s'exécute automatiquement. À son terme, le serveur redémarre pour lancer l'hyperviseur.</p>
-      <figure><img src="images/proxmox/pve-installation.png" alt="Copie des paquets en cours"><figcaption>Copie des paquets sur le disque cible</figcaption></figure>
+      <figure><img src="images/proxmox/pve-installation.png" alt="Copie des paquets en cours" width="1044" height="788" loading="lazy" decoding="async"><figcaption>Copie des paquets sur le disque cible</figcaption></figure>
 
       <h2>Première connexion à l'interface web</h2>
       <p>L'administration de Proxmox VE s'effectue principalement via une interface web accessible en HTTPS sur le port 8006 de l'adresse IP configurée.</p>
-      <figure><img src="images/proxmox/gui-login-window.png" alt="Fenêtre de connexion à l'interface web"><figcaption>Fenêtre de connexion à l'interface web</figcaption></figure>
+      <figure><img src="images/proxmox/gui-login-window.png" alt="Fenêtre de connexion à l'interface web" width="400" height="196" loading="lazy" decoding="async"><figcaption>Fenêtre de connexion à l'interface web</figcaption></figure>
       <p>Le navigateur web émet un avertissement de sécurité en raison du certificat TLS auto-signé généré lors de l'installation, qu'il convient d'accepter pour accéder à l'interface. L'authentification demande le compte root et le mot de passe associé. Le champ « Realm » permet de choisir entre l'authentification Linux PAM (pour le compte root local) et un annuaire externe si celui-ci a été configuré.</p>
 
       <h2>Les premiers réglages utiles</h2>

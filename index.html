@@ -51,7 +51,7 @@
         <a href="#projets">Projets</a>
         <a href="#documentation">Documentation</a>
       </nav>
-      <button class="theme-toggle" type="button" data-tog aria-label="Thème sombre" aria-pressed="true" title="Passer au thème clair">Light</button>
+      <button class="theme-toggle" type="button" data-tog aria-pressed="true" title="Passer au thème clair">Light</button>
     </div>
   </header>
 
@@ -80,7 +80,7 @@
           <p class="hero-copy">
             Bienvenue dans mon espace de compétences. Explorez mon parcours, mes environnements techniques et les missions réalisées en alternance.
           </p>
-          <div class="command-links" aria-label="Accès rapides">
+          <div class="command-links" role="group" aria-label="Accès rapides">
             <a class="command-link primary" href="#heliaq">[ Mon alternance ]</a>
             <a class="command-link" href="#projets">[ Mes projets ]</a>
             <a class="command-link" href="#documentation">[ Mes documentations ]</a>
@@ -89,7 +89,7 @@
         </div>
       </div>
       <div class="hero-meta">
-        <span><i class="status-dot"></i> Système opérationnel</span>
+        <span><span class="status-dot" aria-hidden="true"></span> Système opérationnel</span>
         <span>Avignon, France</span>
         <span>BTS SIO · SISR · 2026—2028</span>
       </div>
@@ -171,24 +171,41 @@
           <h2>Alternance Heliaq</h2>
         </div>
       </div>
-      <div class="heliaq-layout">
-        <div class="heliaq-intro">
-          <div class="log-status"><i class="status-dot"></i> Session active · septembre 2026 — août 2028</div>
-          <h3>Apprendre sur le terrain.</h3>
-          <p>Mon alternance chez Heliaq accompagne mon BTS SIO SISR. Cette page évoluera avec des traces concrètes : contexte, méthode, outils mobilisés et bilan de chaque mission.</p>
-          <a class="text-link" href="mailto:qpommetgravier@gmail.com?subject=Portfolio%20-%20Alternance%20Heliaq" aria-label="Échanger sur l'alternance">Échanger sur l'alternance →</a>
+      <details class="alternance-card">
+        <summary class="alternance-face">
+          <span class="log-status"><span class="status-dot" aria-hidden="true"></span> Session active · septembre 2026 — août 2028</span>
+          <h3 class="alternance-title">Apprendre sur le terrain.</h3>
+          <span class="alternance-lead">Mon alternance chez Heliaq accompagne mon BTS SIO SISR. Quatre missions, du poste de travail au réseau : à chaque fois le contexte, les outils mobilisés et ce que j'en retiens.</span>
+          <span class="alternance-cue"><span class="cue-open">[ Voir les missions ]</span><span class="cue-close">[ Refermer ]</span> <span class="cue-arrow" aria-hidden="true">▾</span></span>
+        </summary>
+        <div class="alternance-missions">
+          <article class="mission-item">
+            <p class="mission-meta"><span class="mission-num">01</span><span class="mission-state">[ En cours ]</span></p>
+            <h3>Préparation de postes en atelier</h3>
+            <p>Réception des postes ACER, contrôle du matériel, réinstallation et remise en état. Les machines en bon état rejoignent le stock, puis sont redistribuées dans des collèges et des lycées.</p>
+            <p class="mission-tools">Postes fixes · réinstallation · inventaire</p>
+          </article>
+          <article class="mission-item">
+            <p class="mission-meta"><span class="mission-num">02</span><span class="mission-state">[ En cours ]</span></p>
+            <h3>Support &amp; déploiement</h3>
+            <p>Déploiement et préparation de postes, assistance aux utilisateurs et formalisation des procédures rencontrées au quotidien.</p>
+            <p class="mission-tools">Utilisateurs · procédures · mise en service</p>
+          </article>
+          <article class="mission-item">
+            <p class="mission-meta"><span class="mission-num">03</span><span class="mission-state">[ En cours ]</span></p>
+            <h3>Support N0 et N1</h3>
+            <p>Dépannage, prise en main des équipements et diagnostic. Les prochains comptes rendus viendront documenter le matériel rencontré et les choix d'infrastructure observés.</p>
+            <p class="mission-tools">Dépannage · équipements · diagnostic</p>
+          </article>
+          <article class="mission-item">
+            <p class="mission-meta"><span class="mission-num">04</span><span class="mission-state">[ En cours ]</span></p>
+            <h3>Documentation technique</h3>
+            <p>Chaque intervention doit laisser une trace claire : contexte, actions réalisées, résultat obtenu et points de vigilance.</p>
+            <p class="mission-tools">Inventaire · schémas · transmission</p>
+          </article>
         </div>
-        <div class="mission-list" aria-label="Missions réalisées ou en cours">
-          <a class="mission-link active" href="#mission-detail" data-mission="support"><span class="mission-state">[ En cours ]</span><b>Support & déploiement</b><small>Postes · utilisateurs · procédures</small><span>↗</span></a>
-          <a class="mission-link" href="#mission-detail" data-mission="reseau"><span class="mission-state">[ En cours ]</span><b>Support N0 et N1</b><small>Dépannage · équipements · diagnostic</small><span>↗</span></a>
-          <a class="mission-link" href="#mission-detail" data-mission="documentation"><span class="mission-state">[ En cours ]</span><b>Documentation technique</b><small>Inventaire · schémas · transmission</small><span>↗</span></a>
-        </div>
-      </div>
-      <div class="mission-detail" id="mission-detail" aria-live="polite">
-        <span class="detail-prompt">heliaq@alternance:~$</span>
-        <span data-mission-output>select --mission support</span>
-        <p data-mission-text>Déploiement et préparation de postes, assistance aux utilisateurs et formalisation des procédures rencontrées au quotidien.</p>
-      </div>
+      </details>
+      <p class="alternance-contact"><a class="text-link" href="mailto:qpommetgravier@gmail.com?subject=Portfolio%20-%20Alternance%20Heliaq" aria-label="Échanger sur l'alternance">Échanger sur l'alternance →</a></p>
     </section>
 
     <section class="content-section tinted" id="parcours">
@@ -215,12 +232,12 @@
         </div>
       </div>
       <div class="projects-grid">
-        <article class="project-card" style="--project-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=85')">
+        <article class="project-card" style="--project-image: url('./images/carte-laboratoire-reseau.jpg')">
           <div class="project-content">
             <span class="project-category">LABORATOIRE · INFRASTRUCTURE</span>
             <h3>Laboratoire réseau</h3>
             <p>Environnements, configurations et documents du projet réunis au même endroit.</p>
-            <a class="project-consult" href="./projets/laboratoire-reseau/index.html">Consulter <span aria-hidden="true">↗</span></a>
+            <a class="project-consult" href="./projets/laboratoire-reseau/index.html" aria-label="Consulter le projet Laboratoire réseau">Consulter <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -412,31 +429,6 @@
       const mobileQuery = window.matchMedia('(max-width: 600px)');
       mobileQuery.addEventListener?.('change', (event) => {
         if (!event.matches) setNavOpen(false);
-      });
-
-      const missionCopy = {
-        support: [
-          'select --mission support',
-          'Déploiement et préparation de postes, assistance aux utilisateurs et formalisation des procédures rencontrées au quotidien.'
-        ],
-        reseau: [
-          'select --mission reseau',
-          "Les prochaines missions viendront documenter les équipements, le diagnostic réseau et les choix d'infrastructure observés chez Heliaq."
-        ],
-        documentation: [
-          'select --mission documentation',
-          'Chaque intervention doit laisser une trace claire : contexte, actions réalisées, résultat obtenu et points de vigilance.'
-        ]
-      };
-
-      document.querySelectorAll('[data-mission]').forEach((link) => {
-        link.addEventListener('click', () => {
-          document.querySelectorAll('.mission-link').forEach((item) => item.classList.remove('active'));
-          link.classList.add('active');
-          const [command, text] = missionCopy[link.dataset.mission];
-          document.querySelector('[data-mission-output]').textContent = command;
-          document.querySelector('[data-mission-text]').textContent = text;
-        });
       });
 
       const previewCards = document.querySelectorAll('[data-preview-file]');
