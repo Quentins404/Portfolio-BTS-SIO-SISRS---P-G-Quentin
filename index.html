@@ -232,7 +232,9 @@
         </div>
       </div>
       <div class="projects-grid">
-        <article class="project-card" style="--project-image: url('./images/carte-laboratoire-reseau.jpg')">
+        <!-- L'image est referencee depuis css/style.css (via --project-image), donc le chemin
+             se resout par rapport a css/ : ../images/ et non ./images/. -->
+        <article class="project-card" style="--project-image: url('../images/carte-laboratoire-reseau.jpg')">
           <div class="project-content">
             <span class="project-category">LABORATOIRE · INFRASTRUCTURE</span>
             <h3>Laboratoire réseau</h3>
