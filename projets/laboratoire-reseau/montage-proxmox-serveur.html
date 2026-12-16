@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08100e">
+  <meta name="description" content="Installation de Proxmox VE sur un serveur physique : préparation du support, installateur, interface web et premiers réglages de l'hyperviseur.">
+  <title>Installer Proxmox VE sur un serveur | Laboratoire réseau</title>
+  <script>
+    // Reprend le thème choisi sur la page principale (même clé localStorage).
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('portfolio-theme'); } catch (e) { /* stockage indisponible */ }
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .labo-article { width: min(780px, calc(100% - 3rem)); margin: 0 auto; padding: 3rem 0 6rem; }
+    .project-back { display: inline-block; margin-bottom: 3rem; color: var(--cyan); font: .78rem var(--font-mono); }
+    .project-back:hover { color: var(--green); }
+    .labo-article h1 { margin: .5rem 0 1.2rem; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.08; }
+    .labo-lead { margin: 0 0 1.2rem; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
+    .labo-meta { margin-bottom: 3rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); color: var(--muted); font: .72rem var(--font-mono); }
+    .labo-article h2 { margin: 3rem 0 1rem; font-size: 1.5rem; }
+    .labo-article p, .labo-article li { color: var(--text); line-height: 1.75; }
+    .labo-article ul, .labo-article ol { padding-left: 1.3rem; }
+    .labo-article li { margin: .5rem 0; }
+    .labo-article code { padding: .12em .38em; border: 1px solid var(--line); background: var(--surface-2); color: var(--cyan); font: .85em var(--font-mono); }
+    .labo-article pre { overflow-x: auto; margin: 1.5rem 0; padding: 1rem 1.2rem; border: 1px solid var(--line); background: var(--surface-2); }
+    .labo-article pre code { padding: 0; border: 0; background: none; color: var(--green); }
+    .labo-article figure { margin: 2rem 0; }
+    .labo-article img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--surface); }
+    .labo-article figcaption { margin-top: .7rem; color: var(--muted); font: .72rem var(--font-mono); }
+    .labo-foot { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.7; }
+    .labo-foot a { color: var(--cyan); }
+    @media (max-width: 600px) {
+      .labo-article { width: min(100% - 2rem, 780px); padding-top: 2rem; }
+      .project-back { margin-bottom: 2rem; }
+      .labo-article h2 { margin-top: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="labo-article">
+    <a class="project-back" href="./index.html">← Retour au laboratoire réseau</a>
+    <p class="eyebrow">/home/quentin/projets/laboratoire-reseau</p>
+    <h1>Installer Proxmox VE sur un serveur</h1>
+    <p class="labo-lead">Mise en service d'un hyperviseur de type 1 sur un serveur physique : préparation du support d'installation, paramétrage de l'assistant, première connexion à l'interface web et réglages indispensables avant de créer la moindre machine virtuelle.</p>
+    <p class="labo-meta">Laboratoire réseau · Proxmox VE · installation sur serveur nu</p>
+
+    <article>
+      <h2>Pourquoi virtualiser un serveur</h2>
+      <p>La virtualisation consiste à exécuter plusieurs systèmes d'exploitation invités, nommés machines virtuelles, sur une même machine physique appelée hôte. Cette architecture repose sur un hyperviseur de type 1, ici Proxmox VE, qui s'installe directement sur le matériel nu et gère l'allocation des ressources processeur, mémoire, stockage et réseau.</p>
+      <p>L'utilisation d'un hyperviseur offre l'isolation des services : chaque application critique dispose de son propre système d'exploitation, ce qui limite l'impact d'une panne ou d'une compromission de sécurité. La mutualisation des ressources matérielles permet d'optimiser l'utilisation du serveur physique, réduisant ainsi les coûts énergétiques et matériels. Enfin, la gestion des sauvegardes par instantané (snapshot) permet de capturer l'état d'une machine virtuelle à un instant donné, garantissant une restauration rapide en cas d'incident.</p>
+
+      <h2>Préparer le support d'installation</h2>
+      <p>L'installation de Proxmox VE nécessite de récupérer l'image ISO officielle sur le site du projet. Afin de garantir l'intégrité du fichier téléchargé, il est impératif de vérifier son empreinte cryptographique (SHA256) en la comparant avec celle fournie par l'éditeur.</p>
+      <p>Une fois l'image validée, elle doit être transférée sur une clé USB bootable. Cette opération s'effectue à l'aide d'outils graphiques tels que Rufus ou balenaEtcher, ou directement en ligne de commande sous Linux avec l'utilitaire <code>dd</code>.</p>
+      <pre><code>sudo dd if=/chemin/vers/proxmox.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
+
+      <h2>Démarrer sur l'installateur</h2>
+      <p>Le serveur physique doit être configuré pour démarrer sur le support USB. Au démarrage, le menu GRUB s'affiche et propose plusieurs modes de lancement pour l'installation de l'hyperviseur.</p>
+      <figure><img src="images/proxmox/pve-grub-menu.png" alt="Menu de démarrage GRUB de Proxmox VE"><figcaption>Menu de démarrage GRUB</figcaption></figure>
+      <p>L'installateur s'exécute ensuite sous une interface textuelle (TUI) sur les versions récentes, permettant de configurer pas à pas les paramètres fondamentaux du système.</p>
+      <figure><img src="images/proxmox/pve-tui-installer.png" alt="Installateur en mode texte de Proxmox VE"><figcaption>Assistant d'installation en mode texte</figcaption></figure>
+
+      <h2>Les étapes de l'installateur</h2>
+      <p>La première étape consiste à désigner le disque cible qui hébergera le système d'exploitation. Le système de fichiers par défaut est ext4, mais ZFS peut être sélectionné pour bénéficier de fonctionnalités de redondance et de gestion des volumes.</p>
+      <figure><img src="images/proxmox/pve-select-target-disk.png" alt="Sélection du disque cible"><figcaption>Sélection du disque cible et du système de fichiers</figcaption></figure>
+      <p>Il faut ensuite renseigner le pays, le fuseau horaire ainsi que la disposition du clavier pour assurer la cohérence de la configuration régionale.</p>
+      <figure><img src="images/proxmox/pve-select-location.png" alt="Configuration régionale"><figcaption>Sélection du pays, du fuseau horaire et de la disposition du clavier</figcaption></figure>
+      <p>L'administrateur définit ensuite le mot de passe du compte root, indispensable pour l'administration système, ainsi qu'une adresse de courrier électronique pour les alertes.</p>
+      <figure><img src="images/proxmox/pve-set-password.png" alt="Définition du mot de passe root"><figcaption>Saisie du mot de passe root et du courriel d'alerte</figcaption></figure>
+      <p>La configuration réseau requiert un nom d'hôte qualifié (FQDN), une adresse IP au format CIDR (par exemple <code>192.168.1.10/24</code>), une passerelle par défaut et un serveur DNS.</p>
+      <figure><img src="images/proxmox/pve-setup-network.png" alt="Configuration des paramètres réseau"><figcaption>Paramétrage réseau de l'hôte</figcaption></figure>
+      <p>L'assistant présente un récapitulatif complet des paramètres saisis avant de procéder à l'écriture effective sur le support de stockage.</p>
+      <figure><img src="images/proxmox/pve-install-summary.png" alt="Récapitulatif de l'installation"><figcaption>Écran récapitulatif avant l'installation</figcaption></figure>
+      <p>La phase de copie des paquets s'exécute automatiquement. À son terme, le serveur redémarre pour lancer l'hyperviseur.</p>
+      <figure><img src="images/proxmox/pve-installation.png" alt="Copie des paquets en cours"><figcaption>Copie des paquets sur le disque cible</figcaption></figure>
+
+      <h2>Première connexion à l'interface web</h2>
+      <p>L'administration de Proxmox VE s'effectue principalement via une interface web accessible en HTTPS sur le port 8006 de l'adresse IP configurée.</p>
+      <figure><img src="images/proxmox/gui-login-window.png" alt="Fenêtre de connexion à l'interface web"><figcaption>Fenêtre de connexion à l'interface web</figcaption></figure>
+      <p>Le navigateur web émet un avertissement de sécurité en raison du certificat TLS auto-signé généré lors de l'installation, qu'il convient d'accepter pour accéder à l'interface. L'authentification demande le compte root et le mot de passe associé. Le champ « Realm » permet de choisir entre l'authentification Linux PAM (pour le compte root local) et un annuaire externe si celui-ci a été configuré.</p>
+
+      <h2>Les premiers réglages utiles</h2>
+      <ol>
+        <li>Désactiver le dépôt d'entreprise, réservé aux abonnés, et activer le dépôt <code>pve-no-subscription</code> : c'est ce qui fait disparaître l'avertissement affiché à chaque connexion.</li>
+        <li>Mettre à jour la liste des paquets et appliquer les mises à jour du système avec <code>apt update</code> puis <code>apt full-upgrade</code>.</li>
+        <li>Vérifier la version exacte de l'hyperviseur en exécutant <code>pveversion</code> dans le shell de l'hôte.</li>
+        <li>Planifier une sauvegarde automatique des machines virtuelles (VZDump), en mode instantané pour ne pas interrompre les services.</li>
+      </ol>
+      <pre><code>apt update
+apt full-upgrade
+pveversion -v</code></pre>
+
+      <h2>Ce que le laboratoire m'a apporté</h2>
+      <ul>
+        <li>J'ai compris le rôle et le fonctionnement d'un hyperviseur de type 1 dans l'architecture d'un réseau d'entreprise.</li>
+        <li>J'ai réalisé le déploiement d'un serveur physique, de la préparation de la clé USB jusqu'à la configuration réseau initiale.</li>
+        <li>J'ai appris à administrer l'interface de gestion pour créer, configurer et isoler des machines virtuelles.</li>
+        <li>J'ai appris à planifier les sauvegardes par instantané et à maintenir l'hyperviseur à jour.</li>
+      </ul>
+    </article>
+
+    <footer class="labo-foot">
+      <p>Captures d'écran issues de la documentation officielle de Proxmox VE (<a href="https://pve.proxmox.com/pve-docs/chapter-pve-installation.html">pve.proxmox.com</a>), utilisées pour illustrer la procédure d'installation.</p>
+      <p><a href="./index.html">← Laboratoire réseau</a> · <a href="../../index.html#projets">Projets</a></p>
+    </footer>
+  </main>
+</body>
+</html>
