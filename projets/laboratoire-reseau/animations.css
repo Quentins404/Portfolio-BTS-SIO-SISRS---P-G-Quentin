@@ -1,0 +1,114 @@
+/* Animations du laboratoire réseau — jeu posé à côté de ../../css/style.css.
+   Réutilise les variables du site : fonctionne en thème clair comme en thème sombre.
+   Sans JavaScript, rien n'est masqué : les blocs ne sont marqués « apparait » que par
+   animations.js, donc le contenu reste lisible si le script ne tourne pas. */
+
+/* ---------- MOINS DE MOUVEMENT : on neutralise tout ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- IMAGES CLÉS ---------- */
+@keyframes monte {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes trainee {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes clignote {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 0 0 var(--green); }
+  50% { opacity: 1; box-shadow: 0 0 6px 2px var(--green); }
+}
+
+@keyframes flotte {
+  0% { transform: translate3d(0, 100%, 0) rotate(0deg); opacity: 0; }
+  40% { opacity: 0.4; }
+  60% { opacity: 0.6; }
+  100% { transform: translate3d(0, -10%, 0) rotate(5deg); opacity: 0; }
+}
+
+/* ---------- RÉVÉLATION AU DÉFILEMENT ---------- */
+.apparait {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.apparait.visible { opacity: 1; transform: none; }
+
+.apparait-1 { transition-delay: 0.08s; }
+.apparait-2 { transition-delay: 0.16s; }
+.apparait-3 { transition-delay: 0.24s; }
+.apparait-4 { transition-delay: 0.32s; }
+.apparait-5 { transition-delay: 0.40s; }
+
+/* ---------- DÉTAILS ---------- */
+.curseur::after {
+  content: '|';
+  color: var(--green);
+  margin-left: 0.2em;
+  animation: clignote 1.1s steps(1) infinite;
+}
+
+.statut-point {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--green);
+  animation: pulse 2s ease infinite;
+}
+
+/* ---------- BARRE DE PROGRESSION ---------- */
+#progression {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 2px;
+  background-color: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ---------- PARTICULES DE FOND ---------- */
+.fond-motes {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mote {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background-color: var(--green);
+  opacity: 0.15;
+  animation: flotte 22s ease-in-out infinite;
+}
+
+/* Le contenu passe devant les particules (fond-motes est en z-index 0). */
+.labo-article,
+.project-browser {
+  position: relative;
+  z-index: 1;
+}
