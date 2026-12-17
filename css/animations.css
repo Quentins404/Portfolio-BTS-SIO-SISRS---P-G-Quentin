@@ -1,4 +1,4 @@
-/* Animations du laboratoire réseau — jeu posé à côté de ../../css/style.css.
+/* Animations communes (accueil et laboratoire réseau), à charger après style.css.
    Réutilise les variables du site : fonctionne en thème clair comme en thème sombre.
    Sans JavaScript, rien n'est masqué : les blocs ne sont marqués « apparait » que par
    animations.js, donc le contenu reste lisible si le script ne tourne pas. */
@@ -40,6 +40,13 @@
 .apparait-3 { transition-delay: 0.24s; }
 .apparait-4 { transition-delay: 0.32s; }
 .apparait-5 { transition-delay: 0.40s; }
+
+/* Accueil : révélation plus courte, sans décalage lié au rang dans la page */
+.accueil .apparait { transition-duration: 0.35s; transition-delay: 0s; }
+.accueil .timeline-item.apparait:nth-child(2),
+.accueil .document-card.apparait:nth-child(3n + 2) { transition-delay: 0.06s; }
+.accueil .timeline-item.apparait:nth-child(3),
+.accueil .document-card.apparait:nth-child(3n) { transition-delay: 0.12s; }
 
 /* ---------- DÉTAILS ---------- */
 .curseur::after {

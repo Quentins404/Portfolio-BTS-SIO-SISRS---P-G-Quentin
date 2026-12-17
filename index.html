@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Portfolio BTS SIO SISR de Quentin Pommet-Gravier : compétences, alternance Heliaq et dossier de documentation.">
   <meta name="theme-color" content="#08100e">
-  <title>quentin@portfolio:~$</title>
+  <title>Quentin Pommet-Gravier | Portfolio BTS SIO SISR</title>
   <!-- Open Graph / Twitter Card -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
@@ -29,6 +29,7 @@
     })();
   </script>
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animations.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -39,7 +40,7 @@
         <span class="prompt-dot"></span>
         quentin@portfolio<span class="prompt-path">:~$</span>
       </a>
-      <!-- Bouton du menu mobile : visible uniquement sous 600px -->
+      <!-- Bouton du menu mobile : visible uniquement jusqu'à 900px -->
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu de navigation">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
       </button>
@@ -51,11 +52,11 @@
         <a href="#projets">Projets</a>
         <a href="#documentation">Documentation</a>
       </nav>
-      <button class="theme-toggle" type="button" data-tog aria-pressed="true" title="Passer au thème clair">Light</button>
+      <button class="theme-toggle" type="button" data-tog aria-label="Passer au thème clair" title="Passer au thème clair">Clair</button>
     </div>
   </header>
 
-  <main id="main">
+  <main class="accueil" id="main">
     <section class="terminal-hero" id="accueil" aria-labelledby="terminal-title">
       <div class="terminal-window">
         <div class="window-bar">
@@ -213,7 +214,7 @@
         <span class="section-index">04</span>
         <div>
           <p class="eyebrow">/etc/timeline</p>
-          <h2>Parcours & veille</h2>
+          <h2>Parcours &amp; veille</h2>
         </div>
       </div>
       <div class="timeline-grid">
@@ -375,10 +376,11 @@
       const paintTheme = () => {
         root.dataset.theme = dark ? 'dark' : 'light';
         if (!themeButton) return;
-        // Le libellé indique le thème cible ; aria-pressed indique si le thème sombre est actif.
-        themeButton.textContent = dark ? 'Light' : 'Dark';
-        themeButton.setAttribute('aria-pressed', String(dark));
-        themeButton.title = dark ? 'Passer au thème clair' : 'Passer au thème sombre';
+        // Le libellé indique le thème cible.
+        const action = dark ? 'Passer au thème clair' : 'Passer au thème sombre';
+        themeButton.textContent = dark ? 'Clair' : 'Sombre';
+        themeButton.setAttribute('aria-label', action);
+        themeButton.title = action;
       };
 
       paintTheme();
@@ -427,11 +429,29 @@
         setNavOpen(false);
       });
 
-      // Réinitialise l'état si l'on repasse au-dessus de 600px
-      const mobileQuery = window.matchMedia('(max-width: 600px)');
+      // Fermeture quand la tabulation sort du menu : il ne doit pas masquer la page
+      nav?.addEventListener('focusout', (event) => {
+        const next = event.relatedTarget;
+        if (next && !nav.contains(next) && next !== navToggle) setNavOpen(false);
+      });
+
+      // Réinitialise l'état si l'on repasse au-dessus de 900px
+      const mobileQuery = window.matchMedia('(max-width: 900px)');
       mobileQuery.addEventListener?.('change', (event) => {
         if (!event.matches) setNavOpen(false);
       });
+
+      // Signale dans le menu la section en cours de lecture (celle qui croise le milieu de l'écran)
+      if (nav && 'IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+          entries.forEach(({ target, isIntersecting }) => {
+            const link = nav.querySelector(`a[href="#${target.id}"]`);
+            if (isIntersecting) link?.setAttribute('aria-current', 'location');
+            else link?.removeAttribute('aria-current');
+          });
+        }, { rootMargin: '-50% 0px -50% 0px' });
+        document.querySelectorAll('main > section[id]').forEach((section) => sectionObserver.observe(section));
+      }
 
       const previewCards = document.querySelectorAll('[data-preview-file]');
       const fallbackText = "Aperçu indisponible. Utilisez le bouton [ Voir ].";
@@ -490,5 +510,6 @@
       }
     })();
   </script>
+  <script src="./css/animations.js" defer></script>
 </body>
 </html>

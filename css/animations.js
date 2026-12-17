@@ -1,4 +1,4 @@
-/* Animations du laboratoire réseau : révélation au défilement, barre de progression,
+/* Animations communes (accueil et laboratoire réseau) : révélation au défilement, barre de progression,
    décodage des titres, particules de fond. Aucune dépendance.
    Si l'utilisateur demande moins de mouvement, rien n'est animé : tout est affiché. */
 (function () {
@@ -24,7 +24,10 @@
   var A_REVELER = '.project-browser > .project-intro, .project-browser > .project-article-link, ' +
                   '.project-browser > .files-toolbar, .project-browser > .project-files, ' +
                   '.labo-article > .labo-lead, .labo-article > .labo-meta, ' +
-                  '.labo-article article > *';
+                  '.labo-article article > *, ' +
+                  '.accueil .section-heading, .accueil .profile-grid > *, .accueil .skills-grid, ' +
+                  '.accueil .alternance-card, .accueil .timeline-item, .accueil .projects-grid, ' +
+                  '.accueil .document-card, .accueil .document-note';
   var cibles = tous(A_REVELER);
   cibles.forEach(function (el, rang) {
     el.classList.add('apparait', 'apparait-' + ((rang % 5) + 1));
